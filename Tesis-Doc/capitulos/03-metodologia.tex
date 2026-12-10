@@ -1,6 +1,7 @@
 % titulo: Capítulo III – Metodología de desarrollo
 % estado: borrador
-% actualizado: 2026-11-18
+% actualizado: 2026-12-10
+% El 10-dic-2026 se cerró la Fase 1 con lo implementado y con la evaluación sintética (D-10, registro S-21).
 % El 18-nov-2026 la evaluación pasó de un corpus anotado a un dataset sintético (D-09, 00-producto v1.3, registro S-19).
 % Sincronizado con specs/00-producto.md v1.0 el 19-oct-2026; corte de avance y diseño de pruebas del 30-oct-2026
 % (ver Tesis-Doc/README.md, registro S-13 a S-15). El 10-nov-2026 se añadieron la entrega en dos fases, la revisión
@@ -10,7 +11,7 @@
 
 % **Regla de este capítulo.** Lo que ya está definido en `specs/` no se copia aquí: se resume y se enlaza. Si un dato de
 % este capítulo contradice a `specs/00-producto.md`, prevalece la spec. Las cifras de avance viven en `AVANCE.md`
-% y se congelan en este capítulo solo al cierre (Sprint 6).
+% y se congelaron en este capítulo al cierre de la Fase 1 (10-dic-2026, Sección «Cierre de la Fase 1»).
 
 \section{Tipo y enfoque de la investigación}
 
@@ -18,8 +19,8 @@ Esta tesis es una investigación aplicada con enfoque tecnológico. Eso quiere d
 
 \begin{itemize}
   \item El producto es un agente de sugerencias estilísticas que se conecta con OJS y se prueba con la revista Innosoft.
-  \item El desarrollo es iterativo e incremental porque en cada sprint se entrega una parte que ya funciona de principio a fin y esa parte se muestra a los editores y se corrige antes de pasar a la siguiente.
-  \item La evaluación se hace al final con manuscritos de prueba y con la opinión de los editores sobre las sugerencias que recibieron.
+  \item El desarrollo es iterativo e incremental porque en cada sprint se entrega una parte que ya funciona de principio a fin y esa parte se revisa y se corrige antes de pasar a la siguiente. La revisión con los editores de la revista corresponde a la Fase 2.
+  \item La evaluación de esta entrega se hace con un \emph{dataset} sintético de manuscritos de prueba (Sección~\ref{sec:evaluacion}). La evaluación con manuscritos reales y con la opinión de los editores sobre las sugerencias corresponde a la Fase 2.
 \end{itemize}
 
 \section{Marco de trabajo}
@@ -59,7 +60,7 @@ Una historia se da por terminada solo cuando cumple estas cinco condiciones.
 
 \begin{itemize}
   \item La especificación existe fue revisada por el otro tesista y coincide con lo que se programó.
-  \item Las pruebas automáticas con Pytest pasan en GitHub Actions.
+  \item Las pruebas automáticas con Pytest pasan en GitHub Actions. Desde el 10 de noviembre de 2026 ese flujo está desactivado por un bloqueo de la cuenta (decisión D-08) y, mientras dure, la evidencia es la ejecución local de la misma suite.
   \item El código entró a la rama principal por medio de un pull request revisado.
   \item Cada hallazgo que devuelve el agente tiene un identificador de regla que existe en los archivos YAML.
   \item La demostración se puede repetir levantando el sistema con Docker.
@@ -104,6 +105,8 @@ Con el puntaje RICE cada historia quedó en una de tres entregas. La entrega R1 
 \section{Propuesta de solución}
 
 \subsection{Descripción}
+
+Esta sección describe el producto completo, tal como está especificado. Lo que quedó construido al cierre de la Fase 1 está en la Sección~\ref{sec:cierre-fase1}.
 
 El agente es un programa que recibe desde OJS el manuscrito en PDF junto con los datos del envío y a partir de eso hace lo siguiente.
 
@@ -286,7 +289,7 @@ Metodológicos & Excel RICE, specs SDD, Sprint Backlog, encuestas de validación
 
 \section{Avance de la implementación}\label{sec:avance}
 
-El avance se registra por historia al cierre de cada sprint, con el estado de su especificación, sus pruebas automatizadas y su commit en el repositorio. Esta sección es un corte con fecha 30 de octubre de 2026, quinto día hábil del Sprint 4. Las cifras son las de ese día y se reemplazan por las finales al cierre del Sprint 6. Solo se cuenta como avance lo que tiene evidencia en el repositorio.
+El avance se registra por historia al cierre de cada sprint, con el estado de su especificación, sus pruebas automatizadas y su commit en el repositorio. Esta sección es un corte con fecha 30 de octubre de 2026, quinto día hábil del Sprint 4. Las cifras son las de ese día. Las del cierre de la Fase 1 están en la Sección~\ref{sec:cierre-fase1}. Solo se cuenta como avance lo que tiene evidencia en el repositorio.
 
 \subsection{Estado por sprint}
 
@@ -492,6 +495,8 @@ El modelo de lenguaje no sale del alcance en ninguna fase: el producto sigue sie
 
 El riesgo principal de la Fase 1 sigue siendo de cronograma: quedan 13 historias para dos sprints. Los recortes ya definidos se mantienen en el mismo orden. El riesgo principal de la Fase 2 es el acceso a OJS. Si al 4 de enero de 2027 no hay acceso al servidor de la revista ni una instancia de prueba, la fase empieza con un doble de \texttt{OjsGateway} y la integración real se reprograma dentro de la misma fase.
 
+Este plan no se cumplió en la Fase 1. Los Sprints 5 y 6 terminaron sin historias nuevas, de modo que las sugerencias redactadas con Gemini no entraron al flujo y la Fase 1 se cerró con los hallazgos del motor de reglas. Gemini sigue siendo parte del producto (decisión D-06) y solo se aplaza su incorporación. La Tabla~\ref{tab:3-16} y la Figura~\ref{fig:gantt-fases} quedan como el plan del 10 de noviembre. El calendario de la Fase 2 se replanifica en enero de 2027 y falta validarlo con el asesor. El detalle del cierre está en la Sección~\ref{sec:cierre-fase1}.
+
 \subsection{Revisión multiagente de especificaciones}\label{sec:revision-multiagente}
 
 El ciclo SDD exige que cada especificación se revise antes de implementarla. Esa revisión cruzada entre los dos desarrolladores fue el cuello de botella de los Sprints 3 y 4: 31 especificaciones seguían en borrador. Para destrabarlo sin eliminar la revisión, el equipo construyó un revisor automático y lo registró como decisión D-07.
@@ -529,9 +534,57 @@ US-08 & Bloqueante & 1 bloqueante, 6 mayores, 1 menor & El recorte pasa el anál
 \end{longtable}
 }
 
-Ninguna de las tres obtuvo veredicto favorable, de modo que siguen en borrador. En dos de ellas el problema es el mismo: el recorte de alcance del 29 de septiembre se anotó en una sección y no se propagó al resto de la especificación. Es el tipo de defecto que la revisión cruzada debía encontrar. Cada revisión consumió entre 62\,000 y 72\,000 \emph{tokens} con el modelo \texttt{gemini-2.5-flash}. \pendiente{corregir US-05, US-07 y US-08 según los informes de \texttt{specs/revisiones/}, volver a revisarlas y registrar aquí el resultado.}
+Ninguna de las tres obtuvo veredicto favorable, de modo que siguen en borrador. En dos de ellas el problema es el mismo: el recorte de alcance del 29 de septiembre se anotó en una sección y no se propagó al resto de la especificación. Es el tipo de defecto que la revisión cruzada debía encontrar. Cada revisión consumió entre 62\,000 y 72\,000 \emph{tokens} con el modelo \texttt{gemini-2.5-flash}. Las tres especificaciones quedan en borrador al cierre de la Fase 1. Su corrección según los informes de \texttt{specs/\allowbreak{}revisiones/} y su nueva revisión pasan a la Fase 2.
 
-\pendiente{al cierre del Sprint 6, actualizar las cifras finales y describir lo construido en los sprints 3 a 6.}
+\subsection{Cierre de la Fase 1}\label{sec:cierre-fase1}
+
+La Fase 1 se cerró el 10 de diciembre de 2026 con lo que ya estaba implementado y evaluado. Esta subsección registra lo ocurrido en los Sprints 3 a 6 y fija las cifras finales de la entrega.
+
+Los Sprints 3 y 4 terminaron sin historias implementadas, como se describió antes en esta sección. Los Sprints 5 y 6 tampoco cerraron historias del producto. Su trabajo fue otro.
+
+\begin{itemize}
+  \item \textbf{Sprint 5 (9 al 20 de noviembre).} Se construyó el revisor multiagente de especificaciones y se hizo la primera revisión, con tres veredictos bloqueantes (Tabla~\ref{tab:3-17}). Se construyó además el \emph{dataset} sintético y se ejecutó la evaluación del 18 de noviembre: 200 manuscritos, 523 figuras y 992 decisiones sobre las reglas RE-20 y RE-21 (Capítulo~\ref{cap:resultados}).
+  \item \textbf{Sprint 6 (23 de noviembre al 4 de diciembre).} Se redactó la discusión de los resultados y se cerró el documento de tesis. No se implementó ninguna de las seis historias comprometidas.
+\end{itemize}
+
+La causa es la misma en los cuatro sprints. El ciclo SDD no permite programar una historia sin una especificación revisada, y las especificaciones de las historias siguientes siguen en borrador. Las tres que pasaron por el revisor tienen observaciones bloqueantes que no son de redacción sino de alcance, por ejemplo qué secciones detecta US-05 o qué campos extrae US-08, y el equipo aún no las decide. A eso se suma que no hay acceso al servidor de OJS. La Tabla~\ref{tab:3-19} muestra los indicadores con los que cierra la fase.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.430\textwidth}@{}}
+\caption{Indicadores al cierre de la Fase 1 (10 de diciembre de 2026)}\label{tab:3-19}\\
+\toprule
+\textbf{Indicador} & \textbf{Valor} & \textbf{Detalle} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Indicador} & \textbf{Valor} & \textbf{Detalle} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\endlastfoot
+Historias implementadas & 6 de 37 & US-00, US-01, US-04, US-06, US-09 y US-10. Ninguna está verificada \\
+Reglas con evaluador & 2 & RE-20 y RE-21, de 8 declaradas en YAML y 44 del catálogo \\
+\emph{Endpoints} canónicos & 4 de 13 & \texttt{POST /manuscripts}, \texttt{GET /manuscripts/\{id\}/findings}, \texttt{GET /rules} y \texttt{GET /health} \\
+Casos automatizados & 89 en verde & 84 del producto y 5 de la herramienta de revisión de especificaciones, en ejecución local \\
+Cobertura de líneas & 96 \% & Medida con \texttt{pytest-cov} \\
+Especificaciones revisadas & 3 de 31 en borrador & US-05, US-07 y US-08, las tres con veredicto bloqueante \\
+Evaluación & 992 decisiones & Precisión de 0,909 y 0,942 y \emph{recall} de 0,971 y 0,996 en RE-20 y RE-21; mediana de 0,27 segundos por manuscrito \\
+\end{longtable}
+}
+
+La integración continua sigue desactivada (decisión D-08), de modo que la evidencia de las pruebas es la ejecución local. Por eso las seis historias quedan como implementadas y no como verificadas.
+
+Con este estado, el 10 de diciembre el equipo decidió cerrar la Fase 1 con lo implementado y con la evaluación sobre el \emph{dataset} sintético, y lo registró como decisión D-10 en la especificación de producto. El título y los objetivos del proyecto no cambian, porque la tesis continúa en 2027. Lo que cambia es el alcance de esta entrega. Pasa a la Fase 2 lo siguiente.
+
+\begin{itemize}
+  \item Las historias de los Sprints 5 y 6: US-03, US-05, US-07, US-08, US-11, US-12, US-13, US-15 a US-18, US-20 y US-28. Con ellas pasan la detección de secciones, las citas y referencias IEEE y la redacción de sugerencias con Gemini.
+  \item La corrección de los tres defectos de la extracción de figuras (US-06) que encontró la evaluación, y la corrección de las especificaciones US-05, US-07 y US-08.
+  \item La integración con OJS y la revisión del editor, que ya estaban en la Fase 2.
+  \item La evaluación contra una verdad de referencia de manuscritos reales y con editores: tasa de aceptación, tiempo de revisión y valoración de las sugerencias con una rúbrica.
+\end{itemize}
+
+El calendario de la Fase 2 se replanifica en enero de 2027 con estas historias y falta validarlo con el asesor.
 
 \section{Diseño de pruebas}\label{sec:pruebas}
 
@@ -571,7 +624,7 @@ Quedan fuera la calidad científica de los manuscritos, que no es parte del prod
 Unitaria & Una función o clase aislada: cálculo de DPI, firma del PDF, cargador de reglas & Pytest en \texttt{tests/\allowbreak{}test\_\allowbreak{}us\_\allowbreak{}NN.\allowbreak{}py} & En uso \\
 Por regla & Cada regla tiene un caso que cumple y uno que incumple (\texttt{formato-\allowbreak{}reglas.\allowbreak{}md} §14) & Pytest en \texttt{tests/\allowbreak{}rules/\allowbreak{}test\_\allowbreak{}RE-nn.\allowbreak{}py}, con una prueba que falla si falta un archivo & En uso \\
 Integración & API, base de datos, extracción y motor funcionando juntos & \texttt{TestClient} de FastAPI, SQLite con migraciones Alembic y corpus sintético & En uso \\
-Extremo a extremo (E2E) local & Flujo completo con OJS y Gemini simulados & Pytest con dobles; guiones \texttt{demo.\allowbreak{}ps1} y \texttt{probar.\allowbreak{}ps1} para la parte manual & Parcial; se completa en el Sprint 5 \\
+Extremo a extremo (E2E) local & Flujo completo con OJS y Gemini simulados & Pytest con dobles; guiones \texttt{demo.\allowbreak{}ps1} y \texttt{probar.\allowbreak{}ps1} para la parte manual & Parcial; se completa en la Fase 2 \\
 Rendimiento & Tiempos límite: 30 páginas en menos de 10 s (US-04) y 15 páginas en menos de 3 min (RNF-03) & Prueba cronometrada y medición en \texttt{runs} (US-28) & Parcial \\
 Privacidad & Que ningún dato personal llegue a Gemini & Búsqueda de datos personales en \texttt{llm\_\allowbreak{}payloads} (US-17) & Diseñada \\
 Integración con OJS & Hook del plugin y publicación real & OJS 3.1.2.1 de prueba (US-02 T-01, US-24 T-01) & Bloqueada \\
@@ -767,7 +820,7 @@ ALT-12 & Dos editores a la vez & US-21 & Diseñada \\
 
 \begin{itemize}
   \item \textbf{Entrada.} Una historia entra a pruebas cuando su especificación está aprobada y sus criterios de aceptación se pueden comprobar.
-  \item \textbf{Salida.} Una historia queda verificada cuando pasan todos sus casos en GitHub Actions, sus reglas tienen caso positivo y negativo, y el comportamiento coincide con la especificación.
+  \item \textbf{Salida.} Una historia queda verificada cuando pasan todos sus casos en GitHub Actions, o en la ejecución local mientras ese flujo siga desactivado (decisión D-08), sus reglas tienen caso positivo y negativo, y el comportamiento coincide con la especificación.
   \item \textbf{Suspensión.} No se avanza a otra historia con la suite en rojo. Los casos que dependen de OJS o de un editor no bloquean la historia si se registran como pendientes con su motivo.
   \item \textbf{Defectos.} Si la especificación y el código difieren, se corrige el que esté mal y la decisión se registra en la especificación.
 \end{itemize}
@@ -834,7 +887,7 @@ Además de la suite, se ejecutó el flujo \emph{headless} completo contra el age
 \capturaprueba{api-03-pdf-correcto.png}{Envío de un PDF conforme: el análisis termina sin hallazgos}{api-correcto}
 \capturaprueba{api-04-casos-negativos.png}{Casos negativos: archivo que no es PDF, petición sin token, reenvío idéntico y PDF escaneado}{api-negativos}
 
-La Tabla~\ref{tab:3-18} relaciona cada comprobación del flujo con su resultado. El flujo llega hasta los hallazgos del motor de reglas. Las sugerencias redactadas con Gemini todavía no aparecen, porque las historias US-15 a US-18 se implementan en el Sprint 6.
+La Tabla~\ref{tab:3-18} relaciona cada comprobación del flujo con su resultado. El flujo llega hasta los hallazgos del motor de reglas. Las sugerencias redactadas con Gemini todavía no aparecen, porque las historias US-15 a US-18 pasaron a la Fase 2 (Sección~\ref{sec:cierre-fase1}).
 
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.300\textwidth}@{}}
@@ -878,14 +931,16 @@ PDF escaneado, sin capa de texto & Estado \texttt{unreadable} con su motivo & \t
 OE1 -- Arquitectura & Módulos integrados y reglas aplicadas por revista & Prueba del flujo completo: recepción $\rightarrow$ reporte $\rightarrow$ comentario, con OJS simulado; contra OJS real si hay acceso & Flujo local de punta a punta en el Sprint 5 \\
 OE2 -- Análisis documental & Reconocimiento de secciones, figuras, citas y referencias & Comparación con la verdad de referencia de un \emph{dataset} sintético & Recall por regla $\geq$ 0,75 en reglas D \\
 OE3 -- Validación y reporte & Precisión y utilidad de las sugerencias & Precisión por regla; aceptación / edición / rechazo por los editores & Precisión $\geq$ 0,85 en reglas D; aceptación $\geq$ 70 \% \\
-OE4 -- Evaluación & Tiempo de análisis y de revisión estilística & Medición en \texttt{runs} (US-28) y comparación manual vs. asistida & Análisis < 3 min para 15 páginas (RNF-03); \pendiente{definir instrumento y meta de reducción del tiempo de revisión — el borrador proponía 20 \%} \\
+OE4 -- Evaluación & Tiempo de análisis y de revisión estilística & Medición en \texttt{runs} (US-28) y comparación manual vs. asistida & Análisis < 3 min para 15 páginas (RNF-03); el instrumento y la meta de reducción del tiempo de revisión se definen en la Fase 2 con los editores \\
 Usabilidad del reporte & Claridad y aplicabilidad para autores y editores & Encuesta breve o juicio de expertos & Reporte valorado como útil \\
 \end{longtable}
 }
 
-Las metas son propuestas del equipo y se confirman con el asesor antes del Sprint 6 (\texttt{specs/\allowbreak{}00-producto.\allowbreak{}md} §1).
+Las metas son propuestas del equipo y falta confirmarlas con el asesor (\texttt{specs/\allowbreak{}00-producto.\allowbreak{}md} §1).
 
 El plan inicial era medir estas métricas sobre un corpus de manuscritos históricos anotados a mano. No se obtuvo ese corpus ni la autorización para usar manuscritos reales, que contienen datos personales. Por eso, el 18 de noviembre de 2026 se decidió evaluar la Fase 1 con un \emph{dataset} sintético (decisión D-09 de \texttt{specs/\allowbreak{}00-producto.\allowbreak{}md}). La evaluación con manuscritos reales y con editores se mantiene en la Fase 2.
+
+En la Fase 1 se midieron la precisión, el \emph{recall}, el $F_1$ y el tiempo de análisis de las dos reglas con evaluador, sobre el \emph{dataset} sintético. Quedan para la Fase 2 el reconocimiento de secciones, citas y referencias, la tasa de aceptación de las sugerencias, el tiempo de revisión estilística, la usabilidad del reporte y la medición contra una verdad de referencia de manuscritos reales (decisión D-10).
 
 La evaluación se hace en local y no depende de OJS. El procedimiento tiene cuatro pasos.
 
@@ -906,7 +961,7 @@ Con esos conteos se calculan, para cada regla determinística, las métricas de 
   F_1 = \frac{2 \cdot \text{Precisión} \cdot \text{Recall}}{\text{Precisión} + \text{Recall}}
 \end{equation}
 
-La tasa de aceptación necesita decisiones de un editor y se mide con la muestra de 30 hallazgos de US-15 T-03. Si no se designa un editor a tiempo, esa métrica queda sin medir y se informa así en las conclusiones.
+La tasa de aceptación necesita decisiones de un editor y sugerencias redactadas, y ninguna de las dos cosas existe en la Fase 1. Se medirá en la Fase 2 con la muestra de 30 hallazgos de US-15 T-03, y en esta entrega se informa como no medida.
 
 \section{Aspectos éticos y protección de datos}
 

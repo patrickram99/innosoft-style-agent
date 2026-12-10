@@ -4,8 +4,8 @@ titulo: "Especificación general del producto"
 tipo: spec de producto (nivel superior)
 historia: US-00
 estado_spec: Aprobada   # Borrador → En revisión → Aprobada
-version_spec: 1.3
-fecha: 2026-11-18
+version_spec: 1.4
+fecha: 2026-12-10
 fuentes: [catalogo_requisitos_innosoft.md v1.0, priorizacion_rice_sprint1.xlsx v1.0, diagramas/clases_innosoft, diagramas/despliegue_innosoft]
 ---
 
@@ -409,6 +409,7 @@ de la columna **Corregir** debe actualizarse.
 | D-08 | **Integración continua desactivada temporalmente.** GitHub no inicia los trabajos de Actions porque la cuenta tiene un bloqueo de facturación sin causa visible (plan gratuito, sin consumo ni pagos); el flujo `CI` se desactivó el 10-nov-2026. Mientras dure, el punto 2 de la Definition of Done **no bloquea**: una historia se cierra con el `pytest` del ciclo SDD en verde y se asume que el flujo pasaría en GitHub Actions. Ninguna corrida de Actions respalda ese supuesto: al reactivar el flujo (`gh workflow enable ci.yml`) se relanza sobre `main` y se corrige lo que falle. | DoD (§14), todas las historias |
 
 | D-09 | **La evaluación de la Fase 1 usa un dataset sintético en lugar de un corpus anotado.** Los manuscritos se generan con las plantillas oficiales de la revista (LaTeX y Word) y con defectos inyectados a partir de una semilla, de modo que la verdad de referencia se conoce por construcción y no hay datos personales. La verdad se fija sobre el PDF que recibe el agente y se comprueba con una librería distinta de la que usa el agente (pypdf frente a PyMuPDF); lo que el autor incrustó se guarda aparte para medir el efecto de la conversión a PDF. Gemini (D-06) solo redacta los textos de relleno. La herramienta vive en `tools/eval_dataset/` y no forma parte del producto. Límite declarado: mide la corrección frente a defectos controlados, no el desempeño con manuscritos reales; la evaluación con editores y manuscritos reales sigue en la Fase 2 (D-05). | 00-producto §1; métricas de todas las reglas D; Capítulos III y IV de la tesis |
+| D-10 | **Cierre de la Fase 1 con alcance reducido (10-dic-2026).** La Fase 1 se cierra con lo implementado: US-00, US-01, US-04, US-06, US-09 y US-10, las reglas RE-20 y RE-21 y la evaluación con el dataset sintético del corte del 18-nov-2026 (D-09). Pasan a la Fase 2 (2027): las historias de los Sprints 5 y 6 (US-03, US-05, US-07, US-08, US-11, US-12, US-13, US-15 a US-18, US-20 y US-28), la corrección de los tres defectos de US-06 que encontró la evaluación, la integración con OJS y la revisión del editor (D-05), y la evaluación contra una verdad de referencia de manuscritos reales con editores (tasa de aceptación y tiempo de revisión). Gemini sigue siendo parte del producto (D-06); solo se aplaza su entrada al flujo. Los objetivos y el título de la tesis no cambian. El calendario de la Fase 2 se replanifica en enero de 2027. Motivo: los Sprints 5 y 6 cerraron sin historias nuevas. Decisión del usuario; pendiente de ratificar por Dev B y de validar con el asesor. | 00-producto §1; historias de los Sprints 5 y 6; US-06; Capítulos II, III y IV y conclusiones de la tesis |
 
 ## 18. Preguntas abiertas
 
@@ -417,7 +418,8 @@ de la columna **Corregir** debe actualizarse.
 - [ ] Hosting del servidor del agente: ¿infraestructura de la universidad o nube?
 - [x] Cuenta y presupuesto de Gemini: Vertex AI con la CLI `gcloud`, 10 USD al mes (D-06).
 - [ ] Acceso al servidor de OJS de Innosoft (o instancia de prueba) antes del 04-ene-2027, inicio de la Fase 2.
-- [ ] Validar con el asesor el plan en dos fases y el calendario de 2027.
+- [ ] Validar con el asesor el plan en dos fases, el cierre de la Fase 1 con alcance reducido (D-10) y el calendario de 2027, que se replanifica en enero.
+- [ ] Decisión de la revista sobre RE-21 en manuscritos de Word (la conversión a PDF baja las figuras a unos 200 ppp); se presenta al inicio de la Fase 2.
 - [ ] Bloqueo de facturación de la cuenta de GitHub: pedir a GitHub Support que lo retire y reactivar el flujo `CI` (D-08).
 
 ## 19. Aprobación
@@ -436,3 +438,4 @@ de la columna **Corregir** debe actualizarse.
 | 1.1 | 2026-11-10 | Dev A | Decisiones D-05 (entrega en dos fases: *headless* hasta dic-2026, OJS en 2027), D-06 (Gemini en Vertex AI, 10 USD/mes) y D-07 (revisión multiagente de specs). Pendiente de ratificar por Dev B. |
 | 1.2 | 2026-11-10 | Dev A | Decisión D-08: integración continua desactivada temporalmente por el bloqueo de la cuenta de GitHub; el punto 2 de la DoD no bloquea mientras dure. |
 | 1.3 | 2026-11-18 | Dev A | Decisión D-09: la evaluación de la Fase 1 se hace con un dataset sintético (`tools/eval_dataset/`) en lugar de un corpus anotado. Pendiente de ratificar por Dev B y de validar con el asesor. |
+| 1.4 | 2026-12-10 | Dev A | Decisión D-10: la Fase 1 se cierra con lo implementado y la evaluación sintética; las historias de los Sprints 5 y 6, las sugerencias con Gemini y la evaluación con manuscritos reales y editores pasan a la Fase 2. Pendiente de ratificar por Dev B y de validar con el asesor. |

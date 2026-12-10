@@ -1,6 +1,6 @@
 % titulo: Capítulo II – Planteamiento del proyecto
 % estado: borrador
-% actualizado: 2026-11-10
+% actualizado: 2026-12-10
 % Sincronizado con specs/00-producto.md v1.0 el 19-oct-2026 (ver Tesis-Doc/README.md, registro S-nn).
 
 \chapter{Planteamiento del Proyecto}\label{cap:planteamiento}
@@ -43,7 +43,7 @@ El proyecto se enmarca en la gestión editorial de revistas científicas, espec�
 
 \subsection{Objetivo general}
 
-Implementar un agente de IA de sugerencias estilistica integrado con Open Journal Systems que apoye en el proceso de dar formato a artículos científicos en PDF enviados a \emph{journals} latinoamericanos, configurable las plantillas y reglas editoriales propias de cada revista y validado en el caso de la revista Innosoft.
+Implementar un agente de IA de sugerencias estilísticas integrado con Open Journal Systems que apoye el proceso de dar formato a artículos científicos en PDF enviados a \emph{journals} latinoamericanos, configurable con las plantillas y reglas editoriales propias de cada revista y validado en el caso de la revista Innosoft.
 
 \subsection{Objetivos específicos}
 
@@ -53,6 +53,36 @@ Implementar un agente de IA de sugerencias estilistica integrado con Open Journa
   \item \textbf{OE3 -- Validación y reporte.} Construir un componente de validación que compare el manuscrito con las reglas de la revista y entregue un reporte de sugerencias trazable, que el editor revisa antes de publicarlo en OJS.
   \item \textbf{OE4 -- Evaluación.} Evaluar el desempeño del agente sobre un conjunto de manuscritos de prueba, midiendo la precisión y el recall por regla, la tasa de aceptación de las sugerencias y su aporte a la reducción del tiempo de revisión estilística.
 \end{enumerate}
+
+\subsection{Alcance de esta entrega}\label{sec:alcance-entrega}
+
+Los objetivos anteriores son los del proyecto completo, que se entrega en dos fases (Sección~\ref{sec:dos-fases}). Este documento cierra la Fase 1 con lo que estaba implementado y medido al 10 de diciembre de 2026. Las historias de los Sprints 5 y 6 no se cerraron y pasan a la Fase 2, que continúa en 2027. La Tabla~\ref{tab:2-7} indica qué parte de cada objetivo cubre esta entrega.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.380\textwidth}>{\raggedright\arraybackslash}p{0.390\textwidth}@{}}
+\caption{Alcance de esta entrega por objetivo específico}\label{tab:2-7}\\
+\toprule
+\textbf{Objetivo} & \textbf{Cubre esta entrega (Fase 1)} & \textbf{Pasa a la Fase 2 (2027)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Objetivo} & \textbf{Cubre esta entrega (Fase 1)} & \textbf{Pasa a la Fase 2 (2027)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\endlastfoot
+OE1 -- Arquitectura & Arquitectura diseñada y documentada. La parte determinística está implementada: reglas en YAML y motor de validación, con RE-20 y RE-21 & Redacción de sugerencias con Gemini dentro del flujo (US-15 a US-18) e integración con OJS \\
+\addlinespace
+OE2 -- Análisis documental & Recepción del PDF por la API y extracción de texto, páginas y figuras (US-01, US-04 y US-06) & Secciones, citas y referencias IEEE (US-05, US-07 y US-08) y corrección de los tres defectos de la extracción de figuras \\
+\addlinespace
+OE3 -- Validación y reporte & Validación de figuras con RE-20 y RE-21 y hallazgos con evidencia consultables por la API (US-09 y US-10) & Reglas de pie de figura, citas y referencias (US-11 a US-13), reporte de sugerencias (US-20), revisión del editor y publicación en OJS \\
+\addlinespace
+OE4 -- Evaluación & Precisión, \emph{recall} y tiempo de análisis sobre un \emph{dataset} sintético de 200 manuscritos (Capítulo~\ref{cap:resultados}) & Evaluación contra una verdad de referencia de manuscritos reales y con editores: tasa de aceptación y tiempo de revisión \\
+\end{longtable}
+}
+
+El modelo de lenguaje sigue siendo parte del producto. Lo que se aplaza es su entrada al flujo. El calendario de la Fase 2 se replanifica en enero de 2027 y falta validarlo con el asesor.
 
 \section{Justificación}
 
@@ -68,7 +98,7 @@ La viabilidad se analiza en tres dimensiones: técnica, económica y operativa.
 
 \subsection{Viabilidad técnica}
 
-El proyecto es técnicamente viable porque se cuenta con los recursos tecnológicos, humanos y metodológicos para construir el agente, integrarlo con OJS y validarlo con manuscritos reales. El desarrollo se realiza en equipos personales, ya que el procesamiento más exigente de IA se delega a la API de Gemini. La revista Innosoft de la Universidad La Salle es el entorno editorial concreto de la solución. Al 30 de octubre de 2026 el equipo aún no tiene acceso a su servidor de OJS, por lo que la integración real está pendiente y el resto del producto se desarrolla y se prueba en local.
+El proyecto es técnicamente viable porque se cuenta con los recursos tecnológicos, humanos y metodológicos para construir el agente, integrarlo con OJS y evaluarlo. En esta entrega la evaluación se hace con un \emph{dataset} sintético; la validación con manuscritos reales corresponde a la Fase 2. El desarrollo se realiza en equipos personales, ya que el procesamiento más exigente de IA se delega a la API de Gemini. La revista Innosoft de la Universidad La Salle es el entorno editorial concreto de la solución. Al cierre de esta entrega el equipo aún no tiene acceso a su servidor de OJS, por lo que la integración real pasa a la Fase 2 y el resto del producto se desarrolla y se prueba en local.
 
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.153\textwidth}>{\raggedright\arraybackslash}p{0.203\textwidth}>{\raggedright\arraybackslash}p{0.228\textwidth}>{\raggedright\arraybackslash}p{0.311\textwidth}@{}}
@@ -86,7 +116,7 @@ El proyecto es técnicamente viable porque se cuenta con los recursos tecnológi
 \endlastfoot
 Equipo de desarrollo & Propiedad del equipo & Procesador i5/i7, 8--16 GB de RAM, SSD; Windows & Suficiente para desarrollo backend en Python, procesamiento de PDF y pruebas locales. La IA se delega a Gemini. \\
 Instancia OJS & Revista Innosoft (Universidad La Salle); acceso al servidor pendiente al 30-oct-2026 & OJS 3.1.2.1 sobre Apache 2.4, PHP y MySQL 5.7 & Permite integrar y validar el agente en un entorno editorial real. Mientras tanto se usa un doble de prueba de \texttt{OjsGateway}. \\
-Entorno de despliegue y pruebas & Pruebas en local con SQLite; Docker Compose preparado, sin ejecutar; servidor por definir & Contenedores \texttt{api} (FastAPI) y \texttt{db} (PostgreSQL 16) & Reproducible en cualquier equipo. \pendiente{hosting definitivo — universidad o nube (00-producto §18)} \\
+Entorno de despliegue y pruebas & Pruebas en local con SQLite; Docker Compose preparado, sin ejecutar; servidor por definir & Contenedores \texttt{api} (FastAPI) y \texttt{db} (PostgreSQL 16) & Reproducible en cualquier equipo. El hosting definitivo, en la universidad o en la nube, se define en la Fase 2. \\
 \end{longtable}
 }
 
@@ -153,8 +183,8 @@ Maquetación de journals & Avanzado & Experiencia previa del tesista como maquet
 Variabilidad en la estructura y calidad de los PDF & Alta & Medio & PyMuPDF, reglas tolerantes a variaciones, corpus sintético y manuscritos heterogéneos; PDFs sin texto se rechazan de forma controlada (ALT-01). \\
 Límites de los planes gratuitos de Gemini & Media & Medio & Fragmentos $\leq$ 600 caracteres, reintentos con \emph{backoff} y \emph{fallback} determinístico con el mensaje de la regla (US-18). \\
 Cambios o limitaciones en la API/plugins de OJS & Media & Alto & Diseño desacoplado (\texttt{OjsGateway}); si el plugin se retrasa, el análisis se dispara manualmente con \texttt{POST /\allowbreak{}manuscripts}. \\
-Sin acceso al servidor de OJS & Ocurrió & Alto & Riesgo materializado al 30-oct-2026. Se desarrolla en local con un doble de \texttt{OjsGateway} y el análisis manual; si el acceso no llega, la integración real queda como limitación declarada. \\
-Especificaciones sin aprobar & Ocurrió & Alto & Riesgo materializado en el Sprint 3. Revisión cruzada durante el Sprint 4 y aplicación de los recortes del plan (Sección~\ref{sec:avance}). \\
+Sin acceso al servidor de OJS & Ocurrió & Alto & Riesgo materializado al 30-oct-2026. Se desarrolla en local y el análisis se dispara por la API. El acceso no llegó en 2026: la integración real pasa a la Fase 2 y en esta entrega queda como limitación declarada. \\
+Especificaciones sin aprobar & Ocurrió & Alto & Riesgo materializado en el Sprint 3. Revisión cruzada durante el Sprint 4 y aplicación de los recortes del plan (Sección~\ref{sec:avance}). Las historias de los Sprints 5 y 6 no se cerraron y pasan a la Fase 2 (Sección~\ref{sec:alcance-entrega}). \\
 Precisión insuficiente de las sugerencias & Media & Alto & El motor de reglas decide y el LLM solo redacta; validación del esquema de respuesta y revisión humana obligatoria. \\
 \end{longtable}
 }
@@ -201,7 +231,7 @@ Los S/ 760 los puede pagar el equipo de tesis sin apoyo externo porque ninguna d
 El proyecto se puede poner en marcha porque la revista Innosoft de la Universidad La Salle ya funciona sobre OJS y eso permite orientar el agente a envíos reales y no solo a ejemplos armados para la tesis. Las condiciones que hacen posible la operación son estas.
 
 \begin{itemize}
-  \item La universidad da acceso a la instancia de OJS de la revista para integrar el agente y hacer las pruebas. Esta condición sigue pendiente al 30 de octubre de 2026.
+  \item La universidad da acceso a la instancia de OJS de la revista para integrar el agente y hacer las pruebas. Esta condición sigue pendiente al cierre de esta entrega.
   \item Los editores de la revista están dispuestos a revisar las reglas que se configuren y a decir si las sugerencias que genera el agente son correctas y útiles.
   \item Los autores pueden entregar manuscritos de prueba y opinar sobre qué tan claras son las observaciones que reciben.
   \item Uno de los tesistas ha trabajado como maquetador de revistas científicas y conoce de primera mano las plantillas y las directrices que el agente tiene que revisar.
@@ -223,7 +253,7 @@ La Tabla~\ref{tab:2-6} resume quiénes participan y qué aporta cada uno.
 \bottomrule
 \endfoot
 \endlastfoot
-Editores de Innosoft & Alto porque hoy pierden tiempo en revisar a mano errores de formato & Confirmado & Revisan las reglas y dicen si las sugerencias del agente son correctas y útiles \pendiente{designar al editor que participa en las Sprint Reviews} \\
+Editores de Innosoft & Alto porque hoy pierden tiempo en revisar a mano errores de formato & Confirmado & Revisan las reglas y dicen si las sugerencias del agente son correctas y útiles. El editor que participa en las Sprint Reviews se designa al inicio de la Fase 2 \\
 Autores de la revista & Alto porque reciben observaciones de formato más claras y más rápido & Muy probable & Entregan manuscritos de prueba y opinan sobre la claridad de las observaciones \\
 Universidad La Salle & Medio alto porque la revista procesa más artículos con el mismo equipo & Confirmado; acceso a OJS pendiente & Da acceso a la instancia de OJS y respalda el proyecto \\
 Equipo de tesis & Alto & Confirmado & Diseña desarrolla integra y evalúa el agente \\
@@ -232,7 +262,7 @@ Equipo de tesis & Alto & Confirmado & Diseña desarrolla integra y evalúa el ag
 
 Por todo lo anterior el proyecto se puede hacer con el equipo y el dinero con los que ya se cuenta. La única dependencia externa sin resolver es el acceso al servidor de OJS. Esa dependencia afecta a la integración real, pero no al desarrollo ni a la evaluación en local del agente.
 
-Por esa razón, el 10 de noviembre de 2026 el equipo dividió la entrega en dos fases. En la primera, que cierra con el curso Tesis II el 4 de diciembre de 2026, el agente funciona en modo \emph{headless}: recibe el manuscrito por su API y devuelve las sugerencias por la misma vía, sin conexión con OJS. En la segunda, de enero a marzo de 2027, se integra con OJS, se incorpora la revisión del editor y se hace la evaluación con editores. El uso del modelo de lenguaje no cambia entre fases. El plan está en la Sección~\ref{sec:dos-fases}.
+Por esa razón, el 10 de noviembre de 2026 el equipo dividió la entrega en dos fases. En la primera, que cierra con el curso Tesis II en diciembre de 2026, el agente funciona en modo \emph{headless}: recibe el manuscrito por su API y devuelve por la misma vía los hallazgos de las reglas implementadas, sin conexión con OJS. En la segunda, que se desarrolla en 2027, se completan las reglas de citas y referencias, la redacción de sugerencias con Gemini entra al flujo, el agente se integra con OJS, se incorpora la revisión del editor y se hace la evaluación con manuscritos reales y con editores. El plan está en la Sección~\ref{sec:dos-fases} y el alcance de esta entrega, en la Sección~\ref{sec:alcance-entrega}.
 
 %
 %\section{Limitaciones}

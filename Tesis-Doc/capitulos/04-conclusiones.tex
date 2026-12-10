@@ -1,14 +1,39 @@
 % titulo: Conclusiones
-% estado: pendiente
-% actualizado: 2026-10-19
+% estado: borrador
+% actualizado: 2026-12-10
+% Cierre de la Fase 1 (decisión D-10 de specs/00-producto.md, 10-dic-2026). Las cifras son las del corte del
+% 18-nov-2026 (Capítulo IV). Los objetivos no cambian: cada conclusión dice qué parte se cumplió y qué pasa a la Fase 2.
 
 \begin{conclusiones}
-\pendiente{redactar al cierre del Sprint 6 (23-nov a 04-dic-2026), con una conclusión por objetivo específico (OE1--OE4) sustentada en las métricas de la Tabla~\ref{tab:3-3}}
 
-% Guía (borrar al completar):
-% - OE1: ¿la arquitectura permitió agregar reglas solo con YAML? ¿cuántas reglas quedaron activas?
-% - OE2: recall por tipo de elemento (secciones, figuras, citas, referencias).
-% - OE3: precisión por regla y tasa de aceptación de los editores.
-% - OE4: tiempo de análisis por manuscrito y comparación con la revisión manual.
-% - Trabajo futuro: releases R2 y R3, otras revistas (RICCE), Celery + Redis, OCR.
+Las conclusiones corresponden al cierre de la Fase 1 del proyecto (Sección~\ref{sec:cierre-fase1}). Se presentan por objetivo específico y se apoyan en los criterios de la Tabla~\ref{tab:3-3} y en los resultados del Capítulo~\ref{cap:resultados}. Los cuatro objetivos se cumplieron de forma parcial (Tabla~\ref{tab:4-12}). En cada uno se indica qué se logró, con qué evidencia y qué parte pasa a la Fase 2, que se desarrolla en 2027.
+
+\begin{enumerate}
+  \item \textbf{OE1 -- Arquitectura.} Se diseñó una arquitectura que separa la detección de los incumplimientos de la redacción de las sugerencias, y se construyó y probó su mitad determinística. Las normas de la revista se declaran como reglas en archivos YAML y un motor las evalúa. De las 44 reglas del catálogo, 8 están declaradas y 2 tienen evaluador (RE-20 y RE-21). En la evaluación el motor no cometió ningún error en los valores de borde de los dos umbrales. La otra mitad no está en el flujo: el agente detecta con reglas, pero todavía no redacta con el modelo de lenguaje. La redacción con Gemini (US-15 a US-18) está diseñada, con su interfaz \texttt{LlmClient}, y se implementa en la Fase 2.
+
+  \item \textbf{OE2 -- Análisis documental.} El agente recibe un manuscrito en PDF por su API y extrae el texto, las páginas y las figuras con su posición, tamaño y resolución efectiva. Analizó los 200 manuscritos del \emph{dataset} sintético sin fallar. La extracción de figuras tiene tres defectos conocidos, que explican los 47 errores de la evaluación: las figuras rotadas (39 falsos positivos), las recortadas (5 falsos negativos) y las impresas muy pequeñas (3 falsos negativos). Cada uno tiene causa y corrección identificadas. El reconocimiento de las secciones, las citas y las referencias no se implementó y pasa a la Fase 2, junto con la corrección de esos tres defectos.
+
+  \item \textbf{OE3 -- Validación y reporte.} El componente de validación compara las figuras del manuscrito con las reglas y entrega hallazgos trazables: cada uno lleva el identificador de la regla, la página, la evidencia, el valor encontrado y el valor esperado, y se consulta por la API. La precisión fue de 0,909 en RE-20 y de 0,942 en RE-21, sobre la meta de 0,85 (Tabla~\ref{tab:4-10}). En el subconjunto de LaTeX la precisión de RE-20 es de 0,795 y no alcanza la meta, por las figuras rotadas. Lo que el agente entrega hoy son hallazgos, no un reporte de sugerencias. El reporte redactado, la revisión del editor y la publicación en OJS corresponden a la Fase 2.
+
+  \item \textbf{OE4 -- Evaluación.} El desempeño se midió sobre un \emph{dataset} sintético de 200 manuscritos, 140 de LaTeX y 60 de Word, con 523 figuras y una verdad de referencia conocida por construcción. El agente acertó en 945 de 992 decisiones (95,3 \%). El \emph{recall} fue de 0,971 en RE-20 y de 0,996 en RE-21, sobre la meta de 0,75, y el $F_1$ fue de 0,939 y 0,968. El análisis tomó 0,27 segundos de mediana y 1,09 segundos como máximo, frente a una meta de tres minutos. Se midieron dos de las cuatro magnitudes del objetivo. La tasa de aceptación de las sugerencias y la reducción del tiempo de revisión requieren editores y no se midieron. Tampoco se evaluó contra una verdad de referencia de manuscritos reales. Las tres mediciones pasan a la Fase 2.
+
+  \item \textbf{Hallazgo para la revista.} La evaluación dejó un resultado que no estaba entre los objetivos. Word reduce la resolución de las imágenes al exportar a PDF: 141 de 161 figuras (88 \%) quedaron en unos 200 dpi. La regla RE-21, que exige 300 dpi, no se puede cumplir en un PDF exportado desde Word, haga lo que haga el autor. La decisión sobre esa regla es editorial y no depende de que la revista adopte el agente.
+
+  \item \textbf{Respuesta a la pregunta de investigación.} La respuesta es acotada. El agente puede asumir la verificación del tamaño y la resolución de las figuras, que hoy el editor hace a mano, con pocos incumplimientos sin detectar (8 de 498) y en menos de un segundo y medio por manuscrito. La factibilidad técnica de verificar de forma automática las normas de una revista latinoamericana queda demostrada para dos reglas y para documentos sintéticos. El aporte al proceso editorial queda por demostrar: no se midió cuánto tiempo ahorra el agente al editor ni si sus observaciones le resultan útiles, y el agente todavía no está integrado con OJS.
+\end{enumerate}
+
+\subsection*{Trabajo futuro}
+
+El trabajo continúa en 2027 con la Fase 2. Su calendario se replanifica en enero de 2027. Comprende lo siguiente, en este orden.
+
+\begin{itemize}
+  \item Corregir los tres defectos de la extracción de figuras y repetir la evaluación con el mismo \emph{dataset}.
+  \item Reconocer las secciones, las citas y las referencias, y agregar las reglas del formato IEEE y las demás reglas de figuras.
+  \item Incorporar al flujo la redacción de sugerencias con Gemini y valorarlas con una rúbrica de claridad, corrección y tono.
+  \item Integrar el agente con OJS: el plugin, la cola de revisión, las decisiones del editor y la publicación del comentario.
+  \item Evaluar con manuscritos reales y con editores: precisión y \emph{recall} contra una verdad de referencia anotada, tasa de aceptación y tiempo de revisión.
+\end{itemize}
+
+Después de la tesis quedan las entregas R2 y R3 del catálogo, la configuración del agente para otras revistas, como RICCE, el procesamiento en cola con Celery y Redis, y el reconocimiento óptico de caracteres para los PDF escaneados.
+
 \end{conclusiones}

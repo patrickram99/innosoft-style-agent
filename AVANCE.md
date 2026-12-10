@@ -20,7 +20,27 @@ mirar el estado del proyecto, tanto del software como del documento de tesis.
 | Informes del revisor multiagente de specs | `agente/specs/revisiones/US-nn.md` · [`agente/tools/spec_review/README.md`](agente/tools/spec_review/README.md) |
 | Cómo trabaja Claude en cada parte | `CLAUDE.md` (mapa) · `agente/CLAUDE.md` (código) · `Tesis-Doc/CLAUDE.md` (tesis) |
 
-## Ahora (actualizado 18-nov-2026)
+## Ahora (actualizado 10-dic-2026)
+
+**Fase 1 cerrada con alcance reducido (D-10 de `00-producto.md` v1.4, 10-dic-2026).** Los Sprints 5 y 6 cerraron sin
+historias nuevas. La Fase 1 se cierra con lo implementado y con la evaluación sintética del 18-nov. La tesis continúa en
+2027 (Fase 2); los objetivos y el título no cambian.
+
+- **Queda en la Fase 1:** US-00, US-01, US-04, US-06, US-09 y US-10; reglas RE-20 y RE-21; evaluación con el *dataset*
+  sintético (200 manuscritos, 992 decisiones), sin cambios en cifras ni figuras.
+- **Pasa a la Fase 2:** US-03, US-05, US-07, US-08, US-11, US-12, US-13, US-15 a US-18, US-20 y US-28 (secciones, citas
+  y referencias IEEE, sugerencias con Gemini); los tres defectos de US-06; OJS y revisión del editor; evaluación contra
+  una verdad de referencia de manuscritos reales con editores.
+- **Tesis:** Capítulo II con la subsección *Alcance de esta entrega* (Tabla 2-7); Capítulo III con *Cierre de la Fase 1*
+  (Tabla 3-19); Capítulo IV sin promesas del Sprint 6; conclusiones redactadas e incluidas; resumen y abstract con
+  resultados; Anexo A sin Web of Science ni Scopus. Quedan 2 marcas `\pendiente`: dedicatoria y agradecimientos.
+  Compila sin errores en la VM de verificación (117 páginas). **Falta generar el entregable en Windows con
+  `Tesis-Doc\compilar.ps1`**: `build/main.pdf` sigue siendo el del 24-nov.
+- **Por hacer:** ratificar D-10 con el otro developer y validarla con el asesor; replanificar el calendario de la
+  Fase 2 en enero de 2027; completar en la portada el grado y el nombre del asesor.
+
+Lo que sigue es el registro del 18 y 24 de noviembre. Donde contradiga a este bloque, prevalece este bloque.
+
 
 **Sprint 5 (09-nov → 20-nov), día 2 de 10.** El 10-nov se decidió entregar en dos fases (D-05 de `00-producto.md` v1.1):
 
@@ -90,31 +110,19 @@ El plan está en la hoja *Replan 10-nov* del Excel RICE y en el Capítulo III. E
 
 <!-- AUTO:INICIO (generado por scripts/avance.py; no editar a mano) -->
 
-_Generado el 2026-11-24._
+_Generado el 2026-12-10._
 
 ### Tablero
 
 | Indicador | Valor |
 |---|---|
-| Sprint en curso | **Sprint 6** (23-nov → 04-dic): Agente headless: sugerencias con Gemini consultables por API; evaluación preliminar y entrega de Tesis II |
 | Historias implementadas | 6 / 37 — US-00, US-01, US-04, US-06, US-09, US-10 |
 | Historias en borrador | 31 / 37 |
 | Walking skeleton ★ | 5 / 17 implementadas |
 | Reglas con evaluador | 2 de 8 declaradas en YAML · 44 en el catálogo — RE-20, RE-21 |
 | Endpoints canónicos (§8.3) | 4 / 13 — `POST /manuscripts`, `GET /manuscripts/{id}/findings`, `GET /rules`, `GET /health` |
 | Funciones de prueba | 98 en `tests/` |
-| Tesis: archivos revisados | 0 / 10 · marcas \pendiente abiertas: 15 |
-
-### Sprint 6 — historias comprometidas
-
-| ID | Historia | Estado spec | Fase SDD |
-|---|---|---|---|
-| [US-15](agente/specs/US-15.md) | Redactar sugerencia con Gemini | Borrador | Especificar |
-| [US-16](agente/specs/US-16.md) | Validar el esquema de respuesta del LLM | Borrador | Especificar |
-| [US-17](agente/specs/US-17.md) | Anonimizar el contexto antes de enviarlo al LLM | Borrador | Especificar |
-| [US-18](agente/specs/US-18.md) | Reintentos, límite de tokens y fallback determinístico | Borrador | Especificar |
-| [US-20](agente/specs/US-20.md) | Ver sugerencias con su evidencia | Borrador | Especificar |
-| [US-28](agente/specs/US-28.md) | Registro de ejecución por manuscrito | Borrador | Especificar |
+| Tesis: archivos revisados | 0 / 10 · marcas \pendiente abiertas: 2 |
 
 ### Historias
 
@@ -179,7 +187,7 @@ _Generado el 2026-11-24._
 | 3 | 12-oct → 23-oct | Sin historias cerradas (specs en borrador, sin acceso a OJS) | No cumplió su meta; sus historias pasan al Sprint 5 |
 | 4 | 26-oct → 06-nov | Sin historias cerradas: diseño de pruebas (58 casos) y avance de tesis | No cumplió su meta; sus historias pasan al Sprint 6 |
 | 5 | 09-nov → 20-nov | US-03, US-05*, US-07, US-08*, US-11*, US-12, US-13* | Agente headless: citas y referencias IEEE detectadas por API; specs revisadas por el sistema multiagente |
-| 6 ◀ en curso | 23-nov → 04-dic | US-17, US-15, US-16, US-18*, US-28, US-20 | Agente headless: sugerencias con Gemini consultables por API; evaluación preliminar y entrega de Tesis II |
+| 6 | 23-nov → 04-dic | US-17, US-15, US-16, US-18*, US-28, US-20 | Agente headless: sugerencias con Gemini consultables por API; evaluación preliminar y entrega de Tesis II |
 | 7 | 04-ene → 15-ene | US-02 + spike OJS | Instancia de OJS de prueba y plugin que entrega el envío al agente |
 | 8 | 18-ene → 29-ene | US-19, US-21 | Cola de revisión y decisiones del editor |
 | 9 | 01-feb → 12-feb | US-24 | Flujo completo: OJS → agente → editor → comentario en OJS |
@@ -191,14 +199,14 @@ _Generado el 2026-11-24._
 
 | Parte | Archivo | Estado | Actualizado | \pendiente |
 |---|---|---|---|---|
-| Preliminares (dedicatoria, siglas, resumen, abstract) | [Tesis-Doc/capitulos/00-preliminares.tex](Tesis-Doc/capitulos/00-preliminares.tex) | borrador | 2026-11-10 | 4 |
+| Preliminares (dedicatoria, siglas, resumen, abstract) | [Tesis-Doc/capitulos/00-preliminares.tex](Tesis-Doc/capitulos/00-preliminares.tex) | borrador | 2026-12-10 | 2 |
 | Capítulo I – Problemática del proyecto | [Tesis-Doc/capitulos/01-problematica.tex](Tesis-Doc/capitulos/01-problematica.tex) | borrador | 2026-10-19 |  |
-| Capítulo II – Planteamiento del proyecto | [Tesis-Doc/capitulos/02-planteamiento.tex](Tesis-Doc/capitulos/02-planteamiento.tex) | borrador | 2026-11-10 | 2 |
-| Capítulo III – Metodología de desarrollo | [Tesis-Doc/capitulos/03-metodologia.tex](Tesis-Doc/capitulos/03-metodologia.tex) | borrador | 2026-11-18 | 3 |
-| Capítulo IV – Análisis y presentación de resultados | [Tesis-Doc/capitulos/03b-resultados.tex](Tesis-Doc/capitulos/03b-resultados.tex) | borrador | 2026-11-24 | 3 |
-| Conclusiones | [Tesis-Doc/capitulos/04-conclusiones.tex](Tesis-Doc/capitulos/04-conclusiones.tex) | pendiente | 2026-10-19 | 1 |
+| Capítulo II – Planteamiento del proyecto | [Tesis-Doc/capitulos/02-planteamiento.tex](Tesis-Doc/capitulos/02-planteamiento.tex) | borrador | 2026-12-10 |  |
+| Capítulo III – Metodología de desarrollo | [Tesis-Doc/capitulos/03-metodologia.tex](Tesis-Doc/capitulos/03-metodologia.tex) | borrador | 2026-12-10 |  |
+| Capítulo IV – Análisis y presentación de resultados | [Tesis-Doc/capitulos/03b-resultados.tex](Tesis-Doc/capitulos/03b-resultados.tex) | borrador | 2026-12-10 |  |
+| Conclusiones | [Tesis-Doc/capitulos/04-conclusiones.tex](Tesis-Doc/capitulos/04-conclusiones.tex) | borrador | 2026-12-10 |  |
 | Referencias | [Tesis-Doc/capitulos/referencias.tex](Tesis-Doc/capitulos/referencias.tex) | borrador | 2026-11-18 |  |
-| Anexo A – Ficha de búsqueda | [Tesis-Doc/anexos/A-ficha-busqueda.tex](Tesis-Doc/anexos/A-ficha-busqueda.tex) | borrador | 2026-10-19 | 2 |
+| Anexo A – Ficha de búsqueda | [Tesis-Doc/anexos/A-ficha-busqueda.tex](Tesis-Doc/anexos/A-ficha-busqueda.tex) | borrador | 2026-12-10 |  |
 | Anexo A – Fichas de lectura crítica | [Tesis-Doc/anexos/fichas-lectura.tex](Tesis-Doc/anexos/fichas-lectura.tex) | no incluido | 2026-10-19 |  |
 | Anexo B – Matriz de trazabilidad | [Tesis-Doc/anexos/matriz-trazabilidad.tex](Tesis-Doc/anexos/matriz-trazabilidad.tex) | borrador | 2026-10-19 |  |
 

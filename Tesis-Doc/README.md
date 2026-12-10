@@ -57,18 +57,16 @@ el trabajo actual (specs, catálogo, Excel RICE), **prevalece el trabajo actual*
 | S-18 | Evidencia de pruebas | Solo tabla de resultados | Capturas del 10-nov en `figuras/pruebas/` (9 de `pytest-html` y `pytest-cov`, 5 del flujo *headless*). Las del flujo son respuestas reales de la API con PDFs sintéticos, presentadas en formato de consola; se regeneran con los reportes de `pytest --html` y el agente en local. |
 | S-19 | Evaluación y capítulo de resultados | Corpus de manuscritos históricos anotado a mano; sin capítulo de resultados | Decisión del usuario del 18-nov (D-09 de 00-producto v1.3): la Fase 1 se evalúa con un *dataset* sintético (`agente/tools/eval_dataset/`). Se corrige la Sección de validación del Capítulo III y se añade el Capítulo IV (`capitulos/03b-resultados.tex`), ordenado según el referencial del curso: estadística descriptiva e inferencial, síntesis narrativa, cualitativa y cuantitativa, e interpretación. El Capítulo IV no está en el esquema oficial de la universidad: falta validar con el asesor si queda como capítulo o como sección del III. Sus cifras son un corte al 18-nov (solo RE-20 y RE-21) y se regeneran con `python -m tools.eval_dataset todo --tesis` al cierre del Sprint 6. Se añaden las referencias `ref37` a `ref39`. |
 | S-20 | Discusión de resultados | El Capítulo IV terminaba en la interpretación de los datos | Pedido del usuario del 24-nov, según el referencial del curso: se añade la sección *Formulación de la discusión* al Capítulo IV, con contrastación con estudios previos (Tabla 4-11), valoración de los aportes frente a OE1-OE4 (Tabla 4-12) y evaluación de las limitaciones. "Relación con los antecedentes" y "Amenazas a la validez" se movieron de la interpretación a esta sección para no duplicarlas. No hay cifras nuevas: todo sale del corte del 18-nov y de las fichas del Capítulo I. Se actualiza al cierre del Sprint 6. |
+| S-21 | Cierre de la Fase 1 | La Fase 1 incluía citas y referencias IEEE y sugerencias con Gemini; conclusiones sin redactar | Decisión del usuario del 10-dic (D-10 de 00-producto v1.4): la Fase 1 se cierra con lo implementado (6 historias, RE-20 y RE-21) y con la evaluación sintética del 18-nov, sin cambiar cifras ni figuras del Capítulo IV. Lo demás pasa a la Fase 2 (2027). Capítulo II (nueva subsección *Alcance de esta entrega*, Tabla 2-7), Capítulo III (nueva subsección *Cierre de la Fase 1*, Tabla 3-19; D-08 aclarado), Capítulo IV (promesas del Sprint 6 pasan a la Fase 2), conclusiones redactadas e incluidas en `main.tex`, resumen y abstract con resultados, Anexo A sin Web of Science ni Scopus. Objetivos y título no cambian. Quedan dos marcas `\pendiente`: dedicatoria y agradecimientos. Falta validarlo con el asesor. |
 
 ## Pendiente de reflejar en la tesis
 
 Lista que alimentan las tareas de código (paso 8 de `../agente/CLAUDE.md`). Vacía cuando la tesis está al día.
 
-- D-08 (10-nov-2026): el flujo de GitHub Actions está desactivado por un bloqueo de la cuenta. El Capítulo III dice que
-  una historia queda verificada cuando sus casos pasan en GitHub Actions (marco de trabajo, criterios de salida y
-  "Resultados a la fecha"): hay que aclarar que, mientras dure el bloqueo, la evidencia es la ejecución local.
+_(vacía: D-08 quedó reflejado en el Capítulo III el 10-dic-2026, registro S-21)_
 
 ## Observaciones del borrador por resolver
 
-- Tabla de búsqueda: Web of Science y Scopus aparecen sin resultados ni cadena.
 - Las fichas citan RQ1, RQ2 y RQ3, pero la tesis formula una sola pregunta de investigación: definir las RQ o quitar
   esas referencias.
 - `ref3` (Khalifa y Albadawy) no se cita en el cuerpo; `ref29` (Kanban) quedó sin uso.

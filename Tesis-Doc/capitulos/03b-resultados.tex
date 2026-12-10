@@ -1,14 +1,14 @@
 % titulo: Capítulo IV – Análisis y presentación de resultados
 % estado: borrador
-% actualizado: 2026-11-24
+% actualizado: 2026-12-10
 % Corte del 18-nov-2026 (registro S-19 de Tesis-Doc/README.md). Las cifras salen de
 % agente/evaluacion/resultados/resumen.json y se regeneran con `python -m tools.eval_dataset todo --tesis`.
-% Solo cubre las reglas con evaluador a la fecha (RE-20 y RE-21). Al cierre del Sprint 6 se actualiza con las reglas
-% de citas y referencias y con las sugerencias de Gemini.
+% Son los resultados con los que se cierra la Fase 1 (D-10, 10-dic-2026). Solo cubre las reglas con evaluador
+% (RE-20 y RE-21). Las reglas de citas y referencias y las sugerencias de Gemini se evalúan en la Fase 2.
 
 \chapter{Análisis y Presentación de Resultados}\label{cap:resultados}
 
-Este capítulo presenta la evaluación del agente al 18 de noviembre de 2026. A esa fecha el agente tiene dos reglas con evaluador: RE-20, que exige un tamaño mínimo de 531 $\times$ 1328 píxeles por figura, y RE-21, que exige una resolución de al menos 300 puntos por pulgada (dpi). Los resultados son de esas dos reglas. Las reglas de citas y referencias y las sugerencias redactadas con Gemini se incorporan al cierre del Sprint 6.
+Este capítulo presenta la evaluación del agente con la que se cierra la Fase 1. El corte es del 18 de noviembre de 2026. A esa fecha el agente tiene dos reglas con evaluador: RE-20, que exige un tamaño mínimo de 531 $\times$ 1328 píxeles por figura, y RE-21, que exige una resolución de al menos 300 puntos por pulgada (dpi). Los resultados son de esas dos reglas. Las reglas de citas y referencias y las sugerencias redactadas con Gemini no entraron a la Fase 1 y se evalúan en la Fase 2 (Sección~\ref{sec:cierre-fase1}).
 
 \section{Datos de la evaluación}\label{sec:dataset}
 
@@ -328,7 +328,7 @@ Fuera de esas tres situaciones el agente no cometió errores. En particular, no 
 
 Las tres causas tienen corrección conocida. La primera se resuelve leyendo la orientación con que la imagen se dibuja en la página. La segunda, usando el área de recorte de la imagen. La tercera, tratando como figura a toda imagen que tenga un pie de figura, sin importar su tamaño. Ninguna cambia las reglas editoriales. Las tres cambian el comportamiento de una historia ya implementada, de modo que deben entrar primero a su especificación.
 
-\pendiente{al cierre del Sprint 6, agregar la valoración de las sugerencias redactadas con Gemini (US-15 a US-18) sobre una muestra de hallazgos y con una rúbrica de claridad, corrección y tono.}
+Esta síntesis no incluye las sugerencias redactadas con Gemini (US-15 a US-18), porque esa etapa todavía no está en el flujo. Su valoración sobre una muestra de hallazgos, con una rúbrica de claridad, corrección y tono, corresponde a la Fase 2.
 
 \subsection{Síntesis cuantitativa}
 
@@ -371,11 +371,11 @@ El \emph{recall} alto indica que los evaluadores de RE-20 y RE-21 aplican bien l
 
 La precisión global también se beneficia de los documentos de Word. En ellos casi todas las figuras incumplen las reglas después de la conversión, de modo que reportar un incumplimiento casi siempre es correcto. El subconjunto de LaTeX es la medida más exigente, y en él la meta de precisión todavía no se cumple.
 
-El tiempo medido corresponde a la extracción y al motor de reglas, ejecutados en un solo proceso y sin red. La redacción de sugerencias con Gemini todavía no está en el flujo y será la etapa más lenta. El requisito de tres minutos se debe volver a medir cuando esa etapa exista.
+El tiempo medido corresponde a la extracción y al motor de reglas, ejecutados en un solo proceso y sin red. La redacción de sugerencias con Gemini todavía no está en el flujo y será la etapa más lenta. El requisito de tres minutos se vuelve a medir en la Fase 2, cuando esa etapa exista.
 
 \subsubsection*{Implicancias para la revista}
 
-La regla RE-21 exige 300 dpi y el agente la verifica sobre el PDF. Los resultados muestran que un manuscrito preparado en Word no puede cumplirla, haga lo que haga el autor, porque la conversión reduce las imágenes. Si la revista recibe sobre todo manuscritos de Word, el agente observaría la resolución de casi todas las figuras y esas observaciones no le servirían al autor. Hay tres salidas posibles: pedir las figuras como archivos aparte, verificar la resolución sobre el documento de origen o ajustar el umbral para los PDF que provienen de Word. La decisión es editorial y se llevará a la revista. \pendiente{presentar este hallazgo al equipo editorial de Innosoft y registrar la decisión en \texttt{specs/00-producto.md}.}
+La regla RE-21 exige 300 dpi y el agente la verifica sobre el PDF. Los resultados muestran que un manuscrito preparado en Word no puede cumplirla, haga lo que haga el autor, porque la conversión reduce las imágenes. Si la revista recibe sobre todo manuscritos de Word, el agente observaría la resolución de casi todas las figuras y esas observaciones no le servirían al autor. Hay tres salidas posibles: pedir las figuras como archivos aparte, verificar la resolución sobre el documento de origen o ajustar el umbral para los PDF que provienen de Word. La decisión es editorial y se llevará a la revista. El hallazgo se presentará al equipo editorial de Innosoft al inicio de la Fase 2 y la decisión se registrará en la especificación del producto.
 
 La relación de estos resultados con los antecedentes y las amenazas a su validez se tratan en la discusión (Sección~\ref{sec:discusion}).
 
@@ -435,7 +435,7 @@ La tercera diferencia es un resultado que los antecedentes revisados no tratan: 
 
 El Capítulo~\ref{cap:problematica} identificó tres vacíos en los antecedentes: la integración con OJS, el trabajo con manuscritos de revistas latinoamericanas y la revisión obligatoria del editor. Los resultados de este corte todavía no cierran ninguno de los tres. Lo que aportan es previo: muestran que las normas de una revista latinoamericana concreta, tomadas de sus plantillas y directrices, se pueden verificar de forma automática y medible. La integración con OJS y la revisión del editor, en la línea del trabajo con intervención humana \cite{ref20}, corresponden a la Fase 2.
 
-\pendiente{al cierre del Sprint 6, ampliar el contraste con las reglas de citas y referencias IEEE y con las sugerencias redactadas con Gemini.}
+El contraste con los antecedentes se limita por ahora a las dos reglas de figuras. Se amplía en la Fase 2, cuando existan resultados de las reglas de citas y referencias IEEE y de las sugerencias redactadas con Gemini.
 
 \subsection{Valoración justificada de los aportes en relación al propósito de la investigación}
 
@@ -452,7 +452,7 @@ La Tabla~\ref{tab:4-12} valora el aporte frente a cada objetivo específico.
 
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.340\textwidth}>{\raggedright\arraybackslash}p{0.380\textwidth}@{}}
-\caption{Valoración de los aportes frente a los objetivos específicos al 18 de noviembre de 2026}\label{tab:4-12}\\
+\caption{Valoración de los aportes frente a los objetivos específicos al cierre de la Fase 1 (datos del corte del 18 de noviembre de 2026)}\label{tab:4-12}\\
 \toprule
 \textbf{Objetivo} & \textbf{Evidencia al corte} & \textbf{Valoración} \\
 \midrule
@@ -464,11 +464,11 @@ La Tabla~\ref{tab:4-12} valora el aporte frente a cada objetivo específico.
 \bottomrule
 \endfoot
 \endlastfoot
-OE1 -- Arquitectura & RE-20 y RE-21 declaradas en YAML y evaluadas por el motor determinístico, sin errores en los valores de borde & Parcial. La mitad determinística de la arquitectura queda demostrada. La redacción de sugerencias con el LLM aún no está en el flujo \\
+OE1 -- Arquitectura & RE-20 y RE-21 declaradas en YAML y evaluadas por el motor determinístico, sin errores en los valores de borde & Parcial. La mitad determinística de la arquitectura queda demostrada. La redacción de sugerencias con el LLM aún no está en el flujo y pasa a la Fase 2 \\
 \addlinespace
-OE2 -- Análisis documental & Los 200 manuscritos se analizaron sin fallos. La extracción de figuras tiene tres defectos conocidos & Parcial. El texto, las páginas y las figuras se extraen. Faltan las secciones, las citas y las referencias \\
+OE2 -- Análisis documental & Los 200 manuscritos se analizaron sin fallos. La extracción de figuras tiene tres defectos conocidos & Parcial. El texto, las páginas y las figuras se extraen. Faltan las secciones, las citas y las referencias, que pasan a la Fase 2 \\
 \addlinespace
-OE3 -- Validación y reporte & Hallazgos por figura y por regla, consultables por la API & Parcial. El agente compara el manuscrito con las reglas y entrega hallazgos. Faltan el reporte de sugerencias y la revisión del editor \\
+OE3 -- Validación y reporte & Hallazgos por figura y por regla, consultables por la API & Parcial. El agente compara el manuscrito con las reglas y entrega hallazgos. Faltan el reporte de sugerencias y la revisión del editor, que pasan a la Fase 2 \\
 \addlinespace
 OE4 -- Evaluación & Precisión y \emph{recall} por regla, con intervalos de confianza y contraste con las metas & Parcial. Se midieron dos de las cuatro magnitudes del objetivo. La tasa de aceptación y la reducción del tiempo de revisión requieren editores y se miden en la Fase 2 \\
 \end{longtable}
@@ -506,4 +506,4 @@ La limitación de mayor peso es la validez externa. Afecta sobre todo a la preci
 
 Tres conclusiones no dependen de esa proporción y se sostienen. Los evaluadores aplican los umbrales sin error cuando reciben las medidas correctas. Los errores observados tienen tres causas, todas en la extracción. Y Word reduce la resolución de las imágenes al exportar a PDF, lo que se comprobó con una librería distinta de la que usa el agente.
 
-Las limitaciones de alcance no invalidan los resultados; delimitan lo que se puede afirmar con ellos. Se atienden en lo que resta del plan: las reglas de citas y referencias y las sugerencias con Gemini al cierre del Sprint 6, y la evaluación con manuscritos reales y con editores en la Fase 2 (Sección~\ref{sec:dos-fases}).
+Las limitaciones de alcance no invalidan los resultados; delimitan lo que se puede afirmar con ellos. Todas se atienden en la Fase 2, que continúa en 2027: las reglas de citas y referencias, las sugerencias con Gemini, la corrección de los tres defectos de la extracción de figuras, la integración con OJS y la evaluación con manuscritos reales y con editores (Sección~\ref{sec:cierre-fase1}).
